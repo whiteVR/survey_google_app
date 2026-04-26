@@ -61,13 +61,13 @@ if submitted:
             }])
             
             # 구글 시트의 기존 데이터를 읽어옵니다. (시트 탭 이름이 '시트1' 이면 "시트1"로 변경하세요)
-            existing_data = conn.read(worksheet="Sheet1")
+            existing_data = conn.read(worksheet="시트1")
             
             # 기존 데이터 아래에 새 데이터를 이어 붙입니다.
             updated_df = pd.concat([existing_data, new_data], ignore_index=True)
             
             # 구글 시트를 업데이트(덮어쓰기) 합니다.
-            conn.update(worksheet="Sheet1", data=updated_df)
+            conn.update(worksheet="시트1", data=updated_df)
             
             st.success("✅ 설문이 구글 스프레드시트에 성공적으로 저장되었습니다!")
             st.balloons() 
